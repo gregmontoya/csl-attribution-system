@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Marketing Attribution System for Phone Leads</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.15);
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+        .header .subtitle {
+            font-size: 16px;
+            opacity: 0.85;
+            font-style: italic;
+        }
+        .content {
+            padding: 50px 40px;
+        }
+        .section {
+            margin-bottom: 60px;
+        }
+        .section-title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 700;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        .intro-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            border-left: 5px solid #667eea;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .intro-box h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .intro-box p {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .channel-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+        .channel-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.15);
+        }
+        .channel-card .icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        .channel-card h4 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+        .channel-card p {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .channel-card .what-happens {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #555;
+            border-left: 3px solid #667eea;
+        }
+        .detailed-flow {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .flow-step {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+            align-items: start;
+        }
+        .flow-step:last-child {
+            margin-bottom: 0;
+        }
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        .step-content h4 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .step-content p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        .step-content ul {
+            margin-left: 20px;
+            color: #555;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .step-content li {
+            margin-bottom: 8px;
+        }
+        .example-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        .example-box strong {
+            color: #2e7d32;
+        }
+        .example-box p {
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .comparison-table thead {
+            background: #667eea;
+            color: white;
+        }
+        .comparison-table th {
+            padding: 18px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .comparison-table td {
+            padding: 18px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 13px;
+        }
+        .comparison-table tbody tr:hover {
+            background: #f9f9f9;
+        }
+        .before {
+            color: #d32f2f;
+            font-weight: 600;
+        }
+        .after {
+            color: #388e3c;
+            font-weight: 600;
+        }
+        .three-fixes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .fix-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .fix-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.15);
+        }
+        .fix-card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .fix-card-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: 700;
+        }
+        .fix-card-content {
+            padding: 25px;
+        }
+        .fix-card-content h4 {
+            color: #333;
+            font-size: 15px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .fix-card-content p {
+            color: #555;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .fix-card-content ul {
+            margin-left: 20px;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.7;
+        }
+        .impact-section {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe0b2 100%);
+            border-left: 5px solid #ffc107;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        .impact-section h3 {
+            color: #f57f17;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .impact-item {
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 4px solid #ffc107;
+        }
+        .impact-item strong {
+            color: #333;
+            font-size: 14px;
+        }
+        .impact-item p {
+            color: #555;
+            font-size: 13px;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+        .data-flow {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 2px solid #e0e0e0;
+        }
+        .data-flow h4 {
+            color: #333;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        .flow-diagram {
+            font-size: 13px;
+            color: #555;
+            line-height: 2;
+            text-align: center;
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+        }
+        .flow-item {
+            display: inline-block;
+            margin: 0 5px;
+        }
+        .arrow {
+            color: #667eea;
+            font-weight: 700;
+        }
+        .metrics-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .metric-number {
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .metric-label {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+        .metric-description {
+            font-size: 12px;
+            margin-top: 12px;
+            opacity: 0.85;
+        }
+        .faq-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .faq-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .faq-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .faq-question {
+            color: #667eea;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .faq-answer {
+            color: #555;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        .timeline-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .timeline-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .timeline-step {
+            background: white;
+            border: 2px solid #667eea;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .timeline-step .number {
+            background: #667eea;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        .timeline-step .label {
+            color: #333;
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        .timeline-step .time {
+            color: #999;
+            font-size: 12px;
+        }
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e0e0e0;
+        }
+        .footer h3 {
+            color: #333;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .footer p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            .content {
+                padding: 25px;
+            }
+            .flow-step {
+                grid-template-columns: 1fr;
+            }
+            .step-number {
+                width: 100%;
+                height: auto;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>📊 Complete Marketing Attribution System</h1>
+            <p>Track Phone Leads from EVERY Marketing Channel into Salesforce</p>
+            <p class="subtitle">Google Ads • Meta • Email • Events • Print • Direct Mail • Referrals • Organic • And Everything Else</p>
+        </div>
+
+        <div class="content">
+
+            <!-- SECTION 1: THE BIG PICTURE -->
+            <div class="section">
+                <div class="section-title">🎯 What You're Building (The Complete Picture)</div>
+
+                <div class="intro-box">
+                    <h3>Your Current Reality</h3>
+                    <p>You're running marketing campaigns across multiple channels. Some are driving phone calls. But here's the problem: <strong>you have NO idea which campaigns are actually generating real business through phone calls.</strong></p>
+                    <p>You measure clicks, cost per click, website conversions. But the phone channel? It's a black hole. You don't know if a phone lead came from your $5,000/month Google Ads campaign, your Meta ads, your email marketing, an event, or word-of-mouth. <strong>That's tens of thousands of dollars in ad spend that you can't actually measure.</strong></p>
+                </div>
+
+                <div class="intro-box" style="background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%); border-left-color: #4CAF50;">
+                    <h3>What You're Fixing</h3>
+                    <p>We're building a system that captures which marketing source drove every phone call. When someone clicks your Google Ad and calls, we capture that. When someone reads your email and calls, we capture that. When someone learns about you at an event and calls, we capture that. <strong>Every phone lead will arrive in Salesforce with full attribution data.</strong></p>
+                    <p>Suddenly, you can answer: "My Google Ads campaign drove 47 phone calls. 12 became qualified leads. My actual phone lead CPA is $X. My Meta campaign drove Y calls with Z conversion rate. My email list drove..." And you can optimize your entire budget based on real data.</p>
+                </div>
+            </div>
+
+            <!-- SECTION 2: HOW IT WORKS ACROSS ALL CHANNELS -->
+            <div class="section">
+                <div class="section-title">📱 How Attribution Works Across Every Channel</div>
+
+                <p style="color: #555; font-size: 15px; margin-bottom: 25px; line-height: 1.8;">
+                    Here's what happens when someone engages with your marketing from ANY source and then calls you:
+                </p>
+
+                <div class="channels-grid">
+                    <div class="channel-card">
+                        <div class="icon">🔍</div>
+                        <h4>Google Ads (Search)</h4>
+                        <p>User searches "refinance rates" → clicks your ad → lands on page with CallRail tracking number → calls the number</p>
+                        <div class="what-happens"><strong>Captured:</strong> Keyword, Campaign, Ad Group, Search Query, GCLID, UTM params</div>
+                    </div>
+
+                    <div class="channel-card">
+                        <div class="icon">📱</div>
+                        <h4>Meta (Facebook/Instagram)</h4>
+                        <p>User sees your ad in feed → clicks → visits your site → finds the phone number → calls</p>
+                        <div class="what-happens"><strong>Captured:</strong> Campaign, Ad Set, Ad, Audience, UTM source=meta</div>
+                    </div>
+
+                    <div class="channel-card">
+                        <div class="icon">✉️</div>
+                        <h4>Email Marketing</h4>
+                        <p>User receives email → clicks link in email → visits landing page → calls the tracking number</p>
+                        <div class="what-happens"><strong>Captured:</strong> Email list, Campaign name, Link clicked, Source=email</div>
+                    </div>
+
+                    <div class="channel-card">
+                        <div class="icon">🎪</div>
+                        <h4>Events (Webinars, Trade Shows)</h4>
+                        <p>User attends webinar → gets follow-up email with your phone number → calls you</p>
+                        <div class="what-happens"><strong>Captured:</strong> Event name, Event date, Attendee data, Source=event</div>
+                    </div>
+
+                    <div class="channel-card">
+                        <div class="icon">📰</div>
+                        <h4>Print Ads & Direct Mail</h4>
+                        <p>User sees print ad with unique tracking phone number → remembers number → calls days later</p>
+                        <div class="what-happens"><strong>Captured:</strong> Publication, Print campaign, Date, Source=print</div>
+                    </div>
+
+                    <div class="channel-card">
+                        <div class="icon">🔗</div>
+                        <h4>Organic / Referrals / Direct</h4>
+                        <p>User finds you through Google organic search, referral, or types your URL directly → finds phone number → calls</p>
+                        <div class="what-happens"><strong>Captured:</strong> Source=organic/referral/direct, Referring domain (if applicable)</div>
+                    </div>
+
+                    <div class="channel-card">
+                        <div class="icon">🌐</div>
+                        <h4>Display / Banner Ads</h4>
+                        <p>User sees your banner on a website → clicks → lands on page → calls</p>
+                        <div class="what-happening"><strong>Captured:</strong> Publisher, Ad placement, Impression data, UTM params</div>
+                    </div>
+
+                    <div class="channel-card">
+                        <div class="icon">🎬</div>
+                        <h4>Video Ads (YouTube, etc.)</h4>
+                        <p>User watches your video ad → clicks through to website → calls the number</p>
+                        <div class="what-happens"><strong>Captured:</strong> Campaign, Video ID, Placement, View-through data</div>
+                    </div>
+
+                    <div class="channel-card">
+                        <div class="icon">📍</div>
+                        <h4>Local Ads & Google Business</h4>
+                        <p>User searches local business → sees your Google Business listing → clicks "Call" button</p>
+                        <div class="what-happens"><strong>Captured:</strong> Search term, Location, Source=google_local</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: THE DETAILED FLOW -->
+            <div class="section">
+                <div class="section-title">🔄 The Complete End-to-End Attribution Flow</div>
+
+                <div class="detailed-flow">
+                    <div class="flow-step">
+                        <div class="step-number">
+                            <div style="font-size: 14px;">Step</div>
+                            <div>1</div>
+                        </div>
+                        <div class="step-content">
+                            <h4>📊 User Interacts with ANY Marketing Channel</h4>
+                            <p>Your user sees your Google Ad, Meta ad, email, event, print ad, etc. The marketing platform records this interaction.</p>
+                            <ul>
+                                <li><strong>Google:</strong> Records the keyword, GCLID, UTM parameters</li>
+                                <li><strong>Meta:</strong> Records the campaign, ad ID, audience</li>
+                                <li><strong>Email:</strong> Records which list, which email, which link</li>
+                                <li><strong>Events:</strong> Records attendee information</li>
+                                <li><strong>Print:</strong> Unique tracking phone number embedded in ad</li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Example:</strong> User clicks your Google Ad for "best refinance rates" (GCLID = ABC123, Campaign = Summer Refi 2024, Source = google)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="step-number">
+                            <div style="font-size: 14px;">Step</div>
+                            <div>2</div>
+                        </div>
+                        <div class="step-content">
+                            <h4>🌐 User Lands on Your Website</h4>
+                            <p>User clicks through and lands on your website. Your website has a CallRail tracking script that detects their session and UTM parameters.</p>
+                            <ul>
+                                <li>CallRail sees: source=google, medium=cpc, campaign=summer_refi, gclid=ABC123, etc.</li>
+                                <li>CallRail captures these parameters and stores them in a cookie on their browser</li>
+                                <li>All phone numbers on your site become "campaign-aware" tracking numbers</li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Example:</strong> The tracking number on your homepage is actually "Call 555-001-REFI" for Google traffic. If they came from Meta, it would show "555-001-META". Different source = different tracking number.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="step-number">
+                            <div style="font-size: 14px;">Step</div>
+                            <div>3</div>
+                        </div>
+                        <div class="step-content">
+                            <h4>☎️ User Calls Your Tracking Number</h4>
+                            <p>User finds the phone number (unique to their campaign) and calls it. When they call:</p>
+                            <ul>
+                                <li>CallRail intercepts the call and logs: timestamp, caller ID, call duration, which tracking number was called</li>
+                                <li>CallRail instantly looks up the tracking number and knows: "This came from Google Ads, Summer Refi campaign"</li>
+                                <li>CallRail simultaneously forwards the call to your team's RingCentral system</li>
+                                <li>The call is recorded (if enabled)</li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Example:</strong> Caller dials 555-001-REFI. CallRail logs it as incoming call from Google Ads campaign, captures caller ID, duration (87 seconds), and tags it.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="step-number">
+                            <div style="font-size: 14px;">Step</div>
+                            <div>4</div>
+                        </div>
+                        <div class="step-content">
+                            <h4>📞 RingCentral Routes the Call</h4>
+                            <p>The call reaches RingCentral (your phone system). RingCentral:</p>
+                            <ul>
+                                <li>Implements an IVR (interactive voice response) menu: "Press 1 for Sales, 2 for Servicing"</li>
+                                <li>Records which extension answers the call</li>
+                                <li>Records the call duration</li>
+                                <li>Logs all this information and syncs it back to HubSpot in real-time</li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Example:</strong> Caller presses "1" for Sales, Sarah (ext. 205) answers. Call lasts 4 minutes. All data synced to HubSpot.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="step-number">
+                            <div style="font-size: 14px;">Step</div>
+                            <div>5</div>
+                        </div>
+                        <div class="step-content">
+                            <h4>🎯 HubSpot Creates Contact & Workflows Fire</h4>
+                            <p>HubSpot receives the call activity from RingCentral. It:</p>
+                            <ul>
+                                <li>Creates a contact record with the caller's phone number</li>
+                                <li>Logs the call activity on that contact's timeline (duration, recording link, who answered, etc.)</li>
+                                <li>Your automated workflows evaluate: "Which department answered? How long was the call? Does this qualify for Salesforce?"</li>
+                                <li>Sets properties based on the call:
+                                    <ul style="margin-top: 8px;">
+                                        <li><strong>If Sales answered + call > 90 sec:</strong> Set "Qualified for SF = YES"</li>
+                                        <li><strong>If Servicing answered:</strong> Set "Qualified for SF = NO" + Create service ticket</li>
+                                        <li><strong>If call < 90 sec:</strong> Quarantine (likely spam/wrong number)</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Example:</strong> HubSpot creates contact for this caller. Notes original source = "Google Ads - Summer Refi Campaign". Call duration = 4 minutes (> 90 sec). Sales answered. Workflow sets "Qualified for SF = YES".
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="step-number">
+                            <div style="font-size: 14px;">Step</div>
+                            <div>6</div>
+                        </div>
+                        <div class="step-content">
+                            <h4>🔐 Salesforce Inclusion Gate Evaluates</h4>
+                            <p>HubSpot checks its Inclusion List rules:</p>
+                            <ul>
+                                <li>"Can this lead sync to Salesforce?" The gate checks:
+                                    <ul style="margin-top: 8px;">
+                                        <li>Is "Qualified for SF" = YES? ✓</li>
+                                        <li>Is call duration > 90 seconds? ✓</li>
+                                        <li>Is this NOT spam/servicing? ✓</li>
+                                    </ul>
+                                </li>
+                                <li>If all criteria pass → APPROVED to sync</li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Example:</strong> All checks pass. Contact is approved to sync to Salesforce.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="step-number">
+                            <div style="font-size: 14px;">Step</div>
+                            <div>7</div>
+                        </div>
+                        <div class="step-content">
+                            <h4>🔄 Upsert Logic Prevents Duplicates</h4>
+                            <p>Before creating a new lead in Salesforce, the system checks:</p>
+                            <ul>
+                                <li>"Do we already have this person in Salesforce?"
+                                    <ul style="margin-top: 8px;">
+                                        <li>Check by phone number first (most reliable for phone leads)</li>
+                                        <li>If found: UPDATE the existing lead with new call info</li>
+                                        <li>If not found: CREATE a brand new lead</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Example:</strong> Phone number 555-1234 already exists in SF (previous visit to your site). System updates that record with the new call. If it's a new number, system creates a new lead.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="step-number">
+                            <div style="font-size: 14px;">Step</div>
+                            <div>8</div>
+                        </div>
+                        <div class="step-content">
+                            <h4>✅ Lead Syncs to Salesforce with FULL Attribution</h4>
+                            <p>The lead appears in Salesforce with complete attribution data:</p>
+                            <ul>
+                                <li><strong>Lead Source:</strong> Phone Call (from Google Ads - Summer Refi Campaign)</li>
+                                <li><strong>Campaign:</strong> Summer Refi 2024</li>
+                                <li><strong>Medium:</strong> CPC (Cost Per Click)</li>
+                                <li><strong>Keywords:</strong> best refinance rates</li>
+                                <li><strong>GCLID:</strong> ABC123 (Google's unique click ID)</li>
+                                <li><strong>Call Duration:</strong> 4 minutes</li>
+                                <li><strong>Call Recording:</strong> [Link to recording]</li>
+                                <li><strong>Rep Who Answered:</strong> Sarah</li>
+                                <li><strong>Call Date/Time:</strong> [Timestamp]</li>
+                            </ul>
+                            <div class="example-box">
+                                <strong>Example:</strong> Your Sales rep Sarah sees this lead pop up in her Salesforce dashboard. She can see: "This person called from my Google Ads campaign, they spent 4 minutes on the phone, here's the recording, and here's all their campaign data."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-step">
+                        <div class="step-number">
+                            <div style="font-size: 14px;">Step</div>
+                            <div>9</div>
+                        </div>
+                        <div class="step-content">
+                            <h4>📊 You Get Real Attribution Data</h4>
+                            <p>Now you can measure and optimize across all your marketing channels:</p>
+                            <ul>
+                                <li><strong>Google Ads:</strong> "This campaign drove 47 phone calls. 12 became leads. Cost per phone lead = $X. Cost per qualified lead = $Y."</li>
+                                <li><strong>Meta Ads:</strong> "Drove 23 calls. 8 became leads. Cost per lead = $Z."</li>
+                                <li><strong>Email:</strong> "Sent to 5,000 subscribers. 4 clicked through and called. 2 became leads."</li>
+                                <li><strong>Events:</strong> "Webinar had 127 attendees. 6 called afterward. 3 became leads."</li>
+                                <li><strong>Print:</strong> "Direct mail campaign reached 10,000. 3 called the tracking number. All 3 became leads."</li>
+                            </ul>
+                            <p style="margin-top: 15px;"><strong>Bonus:</strong> You can go back and tell Google Ads, Meta, email platform, etc. which leads actually converted. They optimize future campaigns based on REAL conversion data (phone lead conversion), not just website conversions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: BEFORE & AFTER -->
+            <div class="section">
+                <div class="section-title">📈 What Changes: Before vs. After</div>
+
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th><span class="before">❌ Before (Right Now)</span></th>
+                            <th><span class="after">✅ After (With This System)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Phone Leads in Salesforce</strong></td>
+                            <td><span class="before">0 (all blocked)</span></td>
+                            <td><span class="after">100% of qualified calls</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Attribution on Phone Leads</strong></td>
+                            <td><span class="before">Unknown (invisible channel)</span></td>
+                            <td><span class="after">Complete (source, campaign, keywords, etc.)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Phone Lead CPA Calculation</strong></td>
+                            <td><span class="before">Can't calculate (no data)</span></td>
+                            <td><span class="after">Precise (can calculate per channel/campaign)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sales Pipeline Quality</strong></td>
+                            <td><span class="before">All phone leads excluded</span></td>
+                            <td><span class="after">Clean (spam filtered, qualified only)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Servicing Noise in Sales Queue</strong></td>
+                            <td><span class="before">N/A (no phone leads routing)</span></td>
+                            <td><span class="after">Zero (auto-routed to servicing)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Duplicate Leads</strong></td>
+                            <td><span class="before">N/A</span></td>
+                            <td><span class="after">Zero (upsert logic prevents duplicates)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ad Platform Optimization</strong></td>
+                            <td><span class="before">Can't send conversion data back to Google/Meta</span></td>
+                            <td><span class="after">Can track "phone call converted to lead" and optimize bidding</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Budget Allocation Decisions</strong></td>
+                            <td><span class="before">Based on website clicks only (incomplete data)</span></td>
+                            <td><span class="after">Based on REAL phone lead ROI across all channels</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Revenue Cycle Visibility</strong></td>
+                            <td><span class="before">Phone channel completely dark (unknown impact)</span></td>
+                            <td><span class="after">Full visibility (can track phone leads → opportunities → closed deals)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sales Cycle Speed</strong></td>
+                            <td><span class="before">Slow (phone leads never reach sales)</span></td>
+                            <td><span class="after">Fast (leads flow automatically to sales rep)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SECTION 5: THE THREE FIXES IN DETAIL -->
+            <div class="section">
+                <div class="section-title">🔧 The Three Required Fixes (In Depth)</div>
+
+                <p style="color: #555; font-size: 15px; margin-bottom: 30px; line-height: 1.8;">
+                    To make this whole system work, we need to make three changes to your HubSpot-Salesforce integration. Here's exactly what each does and why it's critical:
+                </p>
+
+                <div class="three-fixes">
+                    <!-- FIX 1 -->
+                    <div class="fix-card">
+                        <div class="fix-card-header">
+                            <span class="fix-card-number">1</span>
+                            Lift the @call.com Blockade
+                        </div>
+                        <div class="fix-card-content">
+                            <h4>The Problem</h4>
+                            <p>CallRail creates placeholder contacts with emails like "123456@call.com" for inbound calls. Your HubSpot Inclusion List has a filter that blocks ALL @call.com emails from syncing to Salesforce. This is the gate that's stopping 100% of your phone leads.</p>
+
+                            <h4 style="margin-top: 20px;">What We're Fixing</h4>
+                            <p>Delete the filter: "Primary associated company is none of Call.com"</p>
+
+                            <h4 style="margin-top: 20px;">Why It Matters</h4>
+                            <ul>
+                                <li>Without this, nothing else matters (zero phone leads get through)</li>
+                                <li>This is the PRIMARY blocker preventing all your marketing attribution from working</li>
+                                <li>It's a blanket rule that blocks everything indiscriminately</li>
+                            </ul>
+
+                            <h4 style="margin-top: 20px;">What Happens After</h4>
+                            <p>The gate opens. Phone leads CAN flow through (if they pass the other quality checks). You finally get visibility into phone lead channel.</p>
+
+                            <h4 style="margin-top: 20px;">Technical Details</h4>
+                            <p><strong>Where:</strong> HubSpot → Settings → Integrations → Salesforce → Salesforce Inclusion List</p>
+                            <p style="margin-top: 8px;"><strong>Action:</strong> Find and delete the filter containing "@call.com" or "Primary associated company is none of Call.com"</p>
+                            <p style="margin-top: 8px;"><strong>Time:</strong> 15 minutes</p>
+                            <p style="margin-top: 8px;"><strong>Risk:</strong> Low (you have two other gates after this)</p>
+                        </div>
+                    </div>
+
+                    <!-- FIX 2 -->
+                    <div class="fix-card">
+                        <div class="fix-card-header">
+                            <span class="fix-card-number">2</span>
+                            Enforce Quality Filter (90-Second Duration)
+                        </div>
+                        <div class="fix-card-content">
+                            <h4>The Problem</h4>
+                            <p>Once the gate is open, EVERY call will come through. That includes spam calls, wrong numbers, robocalls, accidental calls that lasted 2 seconds, etc. Your Sales team would be flooded with junk.</p>
+
+                            <h4 style="margin-top: 20px;">What We're Fixing</h4>
+                            <p>Add an AND rule to the Inclusion List: "Call Duration is greater than 90 seconds"</p>
+
+                            <h4 style="margin-top: 20px;">Why It Matters</h4>
+                            <ul>
+                                <li>Real conversations take at least 90 seconds. Spam calls are usually hung up in < 15 seconds</li>
+                                <li>Protects your Sales team's time (no junk in their queue)</li>
+                                <li>Improves your lead quality metrics</li>
+                                <li>Increases conversion rates (fewer worthless leads to follow up on)</li>
+                            </ul>
+
+                            <h4 style="margin-top: 20px;">What Happens After</h4>
+                            <p>Only calls that lasted > 90 seconds sync to Salesforce. Spam automatically filtered. Sales team only sees qualified conversations.</p>
+
+                            <h4 style="margin-top: 20px;">Technical Details</h4>
+                            <p><strong>Where:</strong> HubSpot → Settings → Integrations → Salesforce → Salesforce Inclusion List</p>
+                            <p style="margin-top: 8px;"><strong>Action:</strong> Add AND rule: "Call Duration is greater than 90" (or 90000 if measured in milliseconds)</p>
+                            <p style="margin-top: 8px;"><strong>Time:</strong> 10 minutes</p>
+                            <p style="margin-top: 8px;"><strong>Adjustable:</strong> You can change 90 seconds to a different threshold if needed (e.g., 60 seconds, 120 seconds)</p>
+                        </div>
+                    </div>
+
+                    <!-- FIX 3 -->
+                    <div class="fix-card">
+                        <div class="fix-card-header">
+                            <span class="fix-card-number">3</span>
+                            Enforce Upsert Logic (Duplicate Prevention)
+                        </div>
+                        <div class="fix-card-content">
+                            <h4>The Problem</h4>
+                            <p>We're now allowing @call.com placeholder emails through. If someone calls twice, or if a previous web visitor calls, we might create duplicate lead records. This messes up your data and Sales reps' ability to manage opportunities.</p>
+
+                            <h4 style="margin-top: 20px;">What We're Fixing</h4>
+                            <p>Verify that "Search for existing contact before creating" is ENABLED in the sync settings. Ensure phone number matching is the primary search method.</p>
+
+                            <h4 style="margin-top: 20px;">Why It Matters</h4>
+                            <ul>
+                                <li>Phone number is the most reliable identifier for phone leads</li>
+                                <li>If same person calls twice, you get ONE lead record with TWO call log entries (clean history)</li>
+                                <li>No duplicate noise in Salesforce</li>
+                                <li>Sales reps can see the full conversation history on one record</li>
+                            </ul>
+
+                            <h4 style="margin-top: 20px;">What Happens After</h4>
+                            <p>System checks: "Do we already have this phone number in Salesforce?" If yes: UPDATE the existing lead. If no: CREATE new lead. One person = one lead record (no duplicates).</p>
+
+                            <h4 style="margin-top: 20px;">Technical Details</h4>
+                            <p><strong>Where:</strong> HubSpot → Settings → Integrations → Salesforce → Sync Settings</p>
+                            <p style="margin-top: 8px;"><strong>Action:</strong> Find "Search for existing contact before creating" and verify it's ENABLED. Primary match field should be "Phone Number"</p>
+                            <p style="margin-top: 8px;"><strong>Time:</strong> 10 minutes (usually just verification, no changes needed)</p>
+                            <p style="margin-top: 8px;"><strong>Bonus:</strong> When a sales rep gets the caller's real email, they update the lead with it. System automatically replaces "@call.com" placeholder with real email.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 6: IMPACT & METRICS -->
+            <div class="section">
+                <div class="section-title">🎯 The Business Impact (Why This Matters)</div>
+
+                <div class="impact-section">
+                    <h3>What Changes for Your Marketing Team</h3>
+                    <div class="impact-grid">
+                        <div class="impact-item">
+                            <strong>🔍 Channel Attribution Finally Works</strong>
+                            <p>You'll know: "Google Ads drove 47 phone calls. Meta drove 23. Email drove 8. Print drove 3. Events drove 6." This is real data you can act on.</p>
+                        </div>
+                        <div class="impact-item">
+                            <strong>💰 Calculate True CPA</strong>
+                            <p>You can now calculate: "Cost per phone call = $X. Cost per qualified phone lead = $Y. Cost per phone lead that closes = $Z." Optimize your budget accordingly.</p>
+                        </div>
+                        <div class="impact-item">
+                            <strong>📊 Optimize Ad Spend</strong>
+                            <p>You can tell Google/Meta: "People from this campaign called us AND became customers." They optimize bidding strategy based on REAL business outcomes.</p>
+                        </div>
+                        <div class="impact-item">
+                            <strong>🎯 Eliminate Black Hole Channel</strong>
+                            <p>Phone leads are no longer invisible. You have complete visibility into phone channel performance across all campaigns.</p>
+                        </div>
+                        <div class="impact-item">
+                            <strong>⚡ Faster Sales Cycles</strong>
+                            <p>Phone leads flow directly to sales rep in real-time (or within 5 minutes). No delays. No manual forwarding.</p>
+                        </div>
+                        <div class="impact-item">
+                            <strong>🧹 Cleaner Data</strong>
+                            <p>No spam, no duplicates, no servicing noise in sales pipeline. Quality data means better decision-making.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="metrics-section" style="margin-top: 40px;">
+                    <div class="metric-card">
+                        <div class="metric-number">100%</div>
+                        <div class="metric-label">Phone Leads Now Tracked</div>
+                        <div class="metric-description">Every qualified call is captured and attributed</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">$$$</div>
+                        <div class="metric-label">True ROI Visible</div>
+                        <div class="metric-description">You can finally calculate real CPA by channel</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">0</div>
+                        <div class="metric-label">Spam in Pipeline</div>
+                        <div class="metric-description">Duration filter blocks < 90 sec calls automatically</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-number">0</div>
+                        <div class="metric-label">Duplicate Leads</div>
+                        <div class="metric-description">Upsert logic prevents duplicate records</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 7: FAQ -->
+            <div class="section">
+                <div class="section-title">❓ Frequently Asked Questions</div>
+
+                <div class="faq-section">
+                    <div class="faq-item">
+                        <div class="faq-question">Q: Does this work for EVERY marketing channel?</div>
+                        <div class="faq-answer">Yes. As long as the user sees your marketing content (Google Ad, Meta, email, etc.) and then calls a phone number on your site/landing page, it gets attributed. The key is that the phone number on your site must have a CallRail tracking script so it can capture the UTM/GCLID parameters from their session.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">Q: What if someone calls a hardcoded phone number (like your main office number)?</div>
+                        <div class="faq-answer">It depends. If it's a number on your website with CallRail tracking, it gets attributed. If it's your main office number that's not tracked, we won't know which campaign drove it. Solution: Make sure your primary phone numbers on web pages are CallRail tracking numbers.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">Q: What about phone calls from direct mail that doesn't go through website?</div>
+                        <div class="faq-answer">Use a unique tracking phone number on the print ad (different number than your website). CallRail tracks which phone number was called. Example: website shows 555-0001, print ad shows 555-0002 (or 555-0001-PRINT). Completely attributable.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">Q: Can we change the 90-second duration threshold?</div>
+                        <div class="faq-answer">Yes. 90 seconds is recommended, but you can adjust it to 60, 120, or any duration. Consider: How long does a typical customer inquiry call take? Use that as your threshold.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">Q: What happens when Sales rep gets the caller's real email?</div>
+                        <div class="faq-answer">They update the lead in Salesforce with the real email. The system automatically syncs this back to HubSpot and replaces the "@call.com" placeholder with the real email. Now the contact is fully identified.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">Q: Can we track which marketing campaign each lead becomes an opportunity?</div>
+                        <div class="faq-answer">Yes! This is one of the big wins. You can now say: "X phone calls from campaign Y became qualified leads. Of those, Z became opportunities. And $ABC of revenue came from that campaign." Full funnel visibility.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">Q: Does this break anything we're doing now?</div>
+                        <div class="faq-answer">No. All three fixes are additive (and the changes are completely reversible in 2 minutes if needed). You're just opening a gate that's currently closed.</div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">Q: How do we know it's working after go-live?</div>
+                        <div class="faq-answer">Simple: Make a test call from your website within the first hour. Within 5 minutes, that lead should appear in Salesforce with full attribution data (campaign, keywords, etc.). You'll see it immediately.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 8: TIMELINE & NEXT STEPS -->
+            <div class="section">
+                <div class="section-title">⏱️ Implementation Timeline</div>
+
+                <div class="timeline-section">
+                    <h4 style="color: #333; font-size: 16px; margin-bottom: 20px; font-weight: 700;">From Planning to Go-Live</h4>
+
+                    <div class="timeline-steps">
+                        <div class="timeline-step">
+                            <div class="number">1</div>
+                            <div class="label">Review Plan</div>
+                            <div class="time">1 hour</div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="number">2</div>
+                            <div class="label">Gather Ring IDs</div>
+                            <div class="time">30 min</div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="number">3</div>
+                            <div class="label">Make 3 Changes</div>
+                            <div class="time">1.5 hours</div>
+                        </div>
+                        <div class="timeline-step">
+                            <div class="number">4</div>
+                            <div class="label">Run Live Tests</div>
+                            <div class="time">30 min</div>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 30px; color: #555; font-size: 14px; text-align: center;">
+                        <strong>Total Time to Go-Live: ~3.5 hours</strong><br>
+                        (Can be compressed to 2 hours if you move quickly)
+                    </p>
+                </div>
+            </div>
+
+            <!-- SECTION 9: DATA FLOW VISUALIZATION -->
+            <div class="section">
+                <div class="section-title">🔄 Data Flow Across Systems</div>
+
+                <div class="data-flow">
+                    <h4>How Attribution Data Flows from Marketing Channel to Salesforce</h4>
+                    <div class="flow-diagram">
+                        <div class="flow-item"><strong>Google Ad</strong></div>
+                        <div class="flow-item arrow">→</div>
+                        <div class="flow-item"><strong>Landing Page</strong></div>
+                        <div class="flow-item arrow">→</div>
+                        <div class="flow-item"><strong>CallRail Tracking</strong></div>
+                        <div class="flow-item arrow">→</div>
+                        <div class="flow-item"><strong>RingCentral</strong></div>
+                        <div class="flow-item arrow">→</div>
+                        <div class="flow-item"><strong>HubSpot</strong></div>
+                        <div class="flow-item arrow">→</div>
+                        <div class="flow-item"><strong>Salesforce</strong></div>
+                    </div>
+
+                    <p style="margin-top: 30px; color: #555; font-size: 14px; line-height: 1.8;">
+                        <strong>What's captured at each step:</strong>
+                    </p>
+                    <ul style="color: #555; font-size: 13px; line-height: 1.8; margin-left: 20px;">
+                        <li><strong>Google Ad:</strong> Campaign, Keywords, Ad Group, GCLID</li>
+                        <li><strong>Landing Page:</strong> UTM parameters, page they landed on, time on page</li>
+                        <li><strong>CallRail:</strong> Which tracking number was called, call duration, caller ID, recording</li>
+                        <li><strong>RingCentral:</strong> Which extension answered, call routing, hold time, IVR choices</li>
+                        <li><strong>HubSpot:</strong> Contact creation, call activity logged, workflows evaluate quality</li>
+                        <li><strong>Salesforce:</strong> Lead created with FULL attribution: Source, Campaign, Keywords, Call Details, etc.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            <h3>Ready to Implement?</h3>
+            <p>You now have complete visibility into how phone lead attribution works across ALL your marketing channels.</p>
+            <p>Next step: Send this document to your technical team and ask them to make the three required changes.</p>
+            <p style="font-weight: 600; color: #667eea; margin-top: 15px;">Total implementation time: 2-3.5 hours. Completely reversible. Massive ROI visibility unlocked.</p>
+        </div>
+
+    </div>
+</body>
+</html>
